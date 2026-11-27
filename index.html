@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1b5e20" />
+  <title>SLRD ကွင်းဆင်းစံကွက် တွက်ချက်မှတ်တမ်း</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-dark: #124116;
+      --primary-light: #e8f5e9;
+      --accent: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Pyidaungsu", "Padauk", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    header span {
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.2);
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 12px auto;
+      padding: 0 12px;
+    }
+
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 30;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px 4px;
+      background: none;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-top: 3px solid var(--primary);
+      background: #f8fafc;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--primary-light);
+      padding-bottom: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 11px;
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(27, 94, 32, 0.12);
+    }
+
+    .result-box {
+      background: var(--primary-light);
+      border: 1px solid #81c784;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0 14px;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    .result-row:last-child { margin-bottom: 0; }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-export {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-print {
+      background: #1d4ed8;
+      color: #fff;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .record-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 9px;
+      background: #fff;
+    }
+
+    .record-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .del-btn {
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .stats-line {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .summary-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .summary-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .summary-card strong {
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    /* Print / Report Styling */
+    .report-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    table.report-table th,
+    table.report-table td {
+      border: 1px solid #94a3b8;
+      padding: 7px 8px;
+      text-align: left;
+    }
+
+    table.report-table th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    @media print {
+      header, .tab-bar, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding-bottom: 0;
+      }
+      .card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>မြေစာရင်း ကွင်းဆင်းအထွက်နှုန်း</h1>
+    <span>Offline Ready</span>
+  </header>
+
+  <div class="container">
+    <!-- Tab 1: စာရင်းသွင်းရန် -->
+    <div id="view-entry" class="view active">
+      <div class="card">
+        <h2>စံကွက်ရိတ်သိမ်းမှု တွက်ချက်ရန်</h2>
+        <form id="entryForm">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>ကျေးရွာအုပ်စု / ကွင်း</label>
+              <input type="text" id="tract" placeholder="ဥပမာ - မိုင်းလပ် / ကွင်း(၅)" required />
+            </div>
+            <div class="form-group">
+              <label>ဦးပိုင်အမှတ်</label>
+              <input type="text" id="holdingNo" placeholder="ဥပမာ - ၁၂/က" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label>သီးနှံ / စပါးမျိုးကွဲ</label>
+              <input type="text" id="crop" list="varietyList" placeholder="ရွေးပါ သို့မဟုတ် ရိုက်ထည့်ပါ" required />
+              <datalist id="varietyList">
+                <option value="မိုးစပါး - ဆင်းသုခ"></option>
+                <option value="မိုးစပါး - ဧရာမင်း"></option>
+                <option value="မိုးစပါး - မှော်ဘီ-၂"></option>
+                <option value="မိုးစပါး - ရွှေသွယ်ရင်"></option>
+                <option value="မိုးစပါး - သီးထပ်ရင်"></option>
+                <option value="မိုးစပါး - ငကျွဲ"></option>
+                <option value="နွေစပါး - ရတနာတိုး"></option>
+                <option value="နွေစပါး - ဆင်းသွယ်လတ်"></option>
+                <option value="နွေစပါး - ပြည်တော်ယာဉ်"></option>
+                <option value="တောင်ယာစပါး - ဒေသမျိုး"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label>စိုက်ဧက (စုစုပေါင်း)</label>
+              <input type="number" id="totalAcres" step="0.01" min="0.01" placeholder="ဥပမာ - 2.50" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label>စံကွက်အရွယ်အစား</label>
+              <select id="plotFactor">
+                <option value="1000">၆.၆ ပေ ပတ်လည် (၀.၀၀၁ ဧက)</option>
+                <option value="100">၆၆ ပေ ပတ်လည် (၀.၀၁ ဧက)</option>
+                <option value="1">၁ ဧက အပြည့်ရိတ်</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>စံကွက်ထည့်သွင်းမှု ယူနစ်</label>
+              <select id="inputUnit">
+                <option value="basket">တင်း (Basket)</option>
+                <option value="viss">ပိဿာ (Viss)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label id="sampleLabel">စံကွက်ထွက် (တင်း)</label>
+              <input type="number" id="plotValue" step="0.001" min="0" placeholder="ဥပမာ - 0.085" required />
+            </div>
+            <div class="form-group" id="vissRateGroup" style="display:none;">
+              <label>၁ တင်း အလေးချိန် (ပိဿာ)</label>
+              <input type="number" id="vissPerBasket" step="0.1" min="1" value="12.8" />
+            </div>
+            <div class="form-group" id="farmerGroup">
+              <label>တောင်သူအမည် / မှတ်ချက်</label>
+              <input type="text" id="farmer" placeholder="တောင်သူအမည် ထည့်ရန်" />
+            </div>
+          </div>
+
+          <div id="extraFarmerRow" class="form-group" style="display:none;">
+            <label>တောင်သူအမည် / မှတ်ချက်</label>
+            <input type="text" id="farmerAlt" placeholder="တောင်သူအမည် ထည့်ရန်" />
+          </div>
+
+          <div class="result-box">
+            <div class="result-row">
+              <span>စံကွက်ထွက် (တင်းအဖြစ်):</span>
+              <strong id="prevSampleBasket">0.000 တင်း</strong>
+            </div>
+            <div class="result-row">
+              <span>၁ ဧက ပျမ်းမျှအထွက်နှုန်း:</span>
+              <strong id="prevPerAcre">0.00 တင်း/ဧက</strong>
+            </div>
+            <div class="result-row">
+              <span>ဦးပိုင်တစ်ခုလုံး ခန့်မှန်းအထွက်:</span>
+              <strong id="prevTotalYield">0.00 တင်း</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">မှတ်တမ်း သိမ်းဆည်းမည်</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tab 2: မှတ်တမ်းစာရင်းများ -->
+    <div id="view-list" class="view">
+      <div class="summary-strip no-print">
+        <div class="summary-card">
+          <small>စုစုပေါင်း စံကွက်</small>
+          <strong id="statCount">0 ကွက်</strong>
+        </div>
+        <div class="summary-card">
+          <small>ပျမ်းမျှ အထွက်နှုန်း</small>
+          <strong id="statAvg">0.00 တင်း</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="form-group no-print">
+          <input type="text" id="searchBox" placeholder="ကွင်းအမည်၊ ဦးပိုင်၊ စပါးမျိုး သို့မဟုတ် တောင်သူ ရှာရန်..." />
+        </div>
+        <div class="action-grid no-print">
+          <button type="button" class="btn btn-export" id="exportBtn">Excel (CSV) ထုတ်မည်</button>
+          <button type="button" class="btn btn-print" onclick="window.print()">Print / PDF ထုတ်မည်</button>
+        </div>
+        <div id="listContainer"></div>
+      </div>
+    </div>
+
+    <!-- Tab 3: စာရင်းဇယား (Report) -->
+    <div id="view-report" class="view">
+      <div class="card">
+        <h2>ကွင်းဆင်း စံကွက်ရိတ်သိမ်းမှု စာရင်းဇယား</h2>
+        <div class="action-grid no-print">
+          <button type="button" class="btn btn-print" onclick="window.print()">Print / Save PDF</button>
+          <button type="button" class="btn btn-export" onclick="document.getElementById('exportBtn').click()">CSV ထုတ်မည်</button>
+        </div>
+        <div class="report-table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>စဉ်</th>
+                <th>ကွင်း / ဦးပိုင်</th>
+                <th>သီးနှံ / မျိုး</th>
+                <th>ဧက</th>
+                <th>တင်း/ဧက</th>
+                <th>စုစုပေါင်း(တင်း)</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tab-bar no-print">
+    <button class="tab-btn active" onclick="switchTab('entry', this)">စာရင်းသွင်း</button>
+    <button class="tab-btn" onclick="switchTab('list', this)">မှတ်တမ်း (<span id="tabCount">0</span>)</button>
+    <button class="tab-btn" onclick="switchTab('report', this)">ဇယား / PDF</button>
+  </nav>
+
+  <script>
+    const DB_KEY = "slrd_complete_field_app_v1";
+
+    const entryForm = document.getElementById("entryForm");
+    const tractEl = document.getElementById("tract");
+    const holdingEl = document.getElementById("holdingNo");
+    const cropEl = document.getElementById("crop");
+    const acresEl = document.getElementById("totalAcres");
+    const factorEl = document.getElementById("plotFactor");
+    const unitEl = document.getElementById("inputUnit");
+    const valueEl = document.getElementById("plotValue");
+    const vissRateEl = document.getElementById("vissPerBasket");
+    const farmerEl = document.getElementById("farmer");
+    const farmerAltEl = document.getElementById("farmerAlt");
+
+    const prevSampleBasket = document.getElementById("prevSampleBasket");
+    const prevPerAcre = document.getElementById("prevPerAcre");
+    const prevTotalYield = document.getElementById("prevTotalYield");
+    const listContainer = document.getElementById("listContainer");
+    const reportTableBody = document.getElementById("reportTableBody");
+    const searchBox = document.getElementById("searchBox");
+
+    function getRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(DB_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setRecords(data) {
+      localStorage.setItem(DB_KEY, JSON.stringify(data));
+    }
+
+    function toggleUnitFields() {
+      const isViss = unitEl.value === "viss";
+      document.getElementById("sampleLabel").textContent = isViss ? "စံကွက်ထွက် (ပိဿာ)" : "စံကွက်ထွက် (တင်း)";
+      document.getElementById("vissRateGroup").style.display = isViss ? "block" : "none";
+      document.getElementById("farmerGroup").style.display = isViss ? "none" : "block";
+      document.getElementById("extraFarmerRow").style.display = isViss ? "block" : "none";
+      refreshPreview();
+    }
+
+    function getFarmerValue() {
+      return unitEl.value === "viss" ? farmerAltEl.value.trim() : farmerEl.value.trim();
+    }
+
+    function calcValues() {
+      const acres = parseFloat(acresEl.value) || 0;
+      const factor = parseFloat(factorEl.value) || 1;
+      const rawVal = parseFloat(valueEl.value) || 0;
+      const vissRate = parseFloat(vissRateEl.value) || 12.8;
+
+      const sampleInBaskets = unitEl.value === "viss"
+        ? (vissRate > 0 ? rawVal / vissRate : 0)
+        : rawVal;
+
+      const perAcre = sampleInBaskets * factor;
+      const total = perAcre * acres;
+      return { sampleInBaskets, perAcre, total };
+    }
+
+    function refreshPreview() {
+      const { sampleInBaskets, perAcre, total } = calcValues();
+      prevSampleBasket.textContent = `${sampleInBaskets.toFixed(3)} တင်း`;
+      prevPerAcre.textContent = `${perAcre.toFixed(2)} တင်း/ဧက`;
+      prevTotalYield.textContent = `${total.toFixed(2)} တင်း`;
+    }
+
+    unitEl.addEventListener("change", toggleUnitFields);
+    [acresEl, factorEl, valueEl, vissRateEl].forEach(el => el.addEventListener("input", refreshPreview));
+
+    entryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { sampleInBaskets, perAcre, total } = calcValues();
+      const records = getRecords();
+
+      records.unshift({
+        id: Date.now(),
+        tract: tractEl.value.trim(),
+        holding: holdingEl.value.trim(),
+        crop: cropEl.value.trim(),
+        acres: parseFloat(acresEl.value),
+        sampleBaskets: Number(sampleInBaskets.toFixed(3)),
+        perAcre: Number(perAcre.toFixed(2)),
+        totalYield: Number(total.toFixed(2)),
+        farmer: getFarmerValue(),
+        date: new Date().toLocaleDateString("en-GB")
+      });
+
+      setRecords(records);
+      entryForm.reset();
+      unitEl.value = "basket";
+      toggleUnitFields();
+      renderAll();
+      alert("မှတ်တမ်း သိမ်းဆည်းပြီးပါပြီ။");
+    });
+
+    function removeItem(id) {
+      if (!confirm("ဤမှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?")) return;
+      setRecords(getRecords().filter(item => item.id !== id));
+      renderAll();
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`view-${tab}`).classList.add("active");
+      if (btn) btn.classList.add("active");
+      renderAll();
+    }
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      const all = getRecords();
+      document.getElementById("tabCount").textContent = all.length;
+      document.getElementById("statCount").textContent = `${all.length} ကွက်`;
+
+      const avg = all.length
+        ? all.reduce((sum, r) => sum + r.perAcre, 0) / all.length
+        : 0;
+      document.getElementById("statAvg").textContent = `${avg.toFixed(2)} တင်း`;
+
+      const q = searchBox.value.trim().toLowerCase();
+      const filtered = all.filter(r =>
+        !q ||
+        r.tract.toLowerCase().includes(q) ||
+        r.holding.toLowerCase().includes(q) ||
+        r.crop.toLowerCase().includes(q) ||
+        r.farmer.toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        listContainer.innerHTML = `<p style="text-align:center;color:#64748b;padding:16px 0;">မှတ်တမ်း မရှိသေးပါ။</p>`;
+      } else {
+        listContainer.innerHTML = filtered.map(r => `
+          <div class="record-item">
+            <div class="record-header">
+              <div>
+                <strong>${esc(r.tract)}</strong> • ဦးပိုင် (${esc(r.holding)})
+                <div style="font-size:0.82rem;color:#64748b;margin-top:2px;">
+                  <span class="badge">${esc(r.crop)}</span> ${r.farmer ? " | " + esc(r.farmer) : ""} | ${esc(r.date)}
+                </div>
+              </div>
+              <button class="del-btn no-print" onclick="removeItem(${r.id})">ဖျက်ရန်</button>
+            </div>
+            <div class="stats-line">
+              <span>ဧရိယာ: <b>${r.acres} ဧက</b></span>
+              <span>နှုန်း: <b>${r.perAcre} တင်း/ဧက</b></span>
+              <span>စုစုပေါင်း: <b>${r.totalYield} တင်း</b></span>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (!all.length) {
+        reportTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">မှတ်တမ်း မရှိသေးပါ။</td></tr>`;
+      } else {
+        reportTableBody.innerHTML = all.map((r, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${esc(r.tract)}<br><small>ဦးပိုင် - ${esc(r.holding)}</small></td>
+            <td>${esc(r.crop)}</td>
+            <td>${r.acres}</td>
+            <td>${r.perAcre}</td>
+            <td>${r.totalYield}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    searchBox.addEventListener("input", renderAll);
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const all = getRecords();
+      if (!all.length) return alert("ထုတ်ယူရန် မှတ်တမ်း မရှိသေးပါ။");
+
+      const header = ["ရက်စွဲ", "ကျေးရွာအုပ်စု/ကွင်း", "ဦးပိုင်အမှတ်", "သီးနှံ/မျိုးကွဲ", "ဧရိယာ(ဧက)", "စံကွက်(တင်း)", "၁ဧကနှုန်း(တင်း)", "စုစုပေါင်း(တင်း)", "တောင်သူ"];
+      const rows = all.map(r => [r.date, r.trac
